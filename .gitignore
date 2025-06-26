@@ -1,0 +1,7 @@
+# Ignore build artifacts
+*.o
+*.out
+*.bin
+*.exe
+*.log
+build/
