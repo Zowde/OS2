@@ -1,0 +1,45 @@
+User-Level Threads Library (uthreads)
+====================================
+
+Acknowledgments
+---------------
+We would like to thank the Hebrew University for the original idea and examples that inspired this project.
+We also thank Reichman University for providing the exercise and detailed test files.
+
+Project Overview
+----------------
+This project implements a static library in C for managing user-level threads. The library provides thread creation, scheduling, and management based on the provided API header uthreads.h. The core goal is to build a fully functional user-level thread library supporting multiple threads within a single process.
+
+Submission Files Overview
+-------------------------
+The uploaded files consist of:
+1. General instructions for the exercise.
+2. A reference main file that can be used for testing.
+3. The exercise header file (uthreads.h).
+4. A sample test file demonstrating synchronization and thread behavior.
+
+Environment & Tools
+-------------------
+- Operating System: Ubuntu (x86 64-bit architecture) using a VM/container.
+- Compiler: gcc version 13 on Ubuntu 24.04 LTS, C17 standard.
+- Compilation: Use provided build.sh script (or modify as needed) to compile the static library.
+- Execution: Your submitted files should NOT include a main() function.
+- Testing: Write your own unit tests in a separate file testuthreads.c (do not submit this file).
+
+Project Requirements
+--------------------
+- Implement the uthreads API functions as defined in uthreads.h.
+- Support a maximum of MAX_THREAD_NUM threads, including the main thread (thread ID 0).
+- Assign the smallest available thread ID when creating new threads.
+- Manage threads in the states: RUNNING, BLOCKED, and READY.
+- Implement a Round-Robin scheduler using a fixed time quantum.
+- Use the Virtual Timer (via setitimer with ITIMER_VIRTUAL) for timing and scheduling based on CPU time consumed.
+- Dynamic memory allocation is NOT allowed.
+- Do NOT modify the header file, including structs.
+
+Additional Notes
+----------------
+- Focus on correct handling of thread states and scheduling.
+- Ensure robust error handling and clear code comments.
+- Thoroughly test with various scenarios to validate correctness.
+
