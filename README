@@ -1,45 +1,26 @@
-User-Level Threads Library (uthreads)
-====================================
+# User-Level Threads Library
 
-Acknowledgments
----------------
-We would like to thank the Hebrew University for the original idea and examples that inspired this project.
-We also thank Reichman University for providing the exercise and detailed test files.
+A C implementation exploring user-level thread management within a single process.
 
-Project Overview
-----------------
-This project implements a static library in C for managing user-level threads. The library provides thread creation, scheduling, and management based on the provided API header uthreads.h. The core goal is to build a fully functional user-level thread library supporting multiple threads within a single process.
+## Design
 
-Submission Files Overview
--------------------------
-The uploaded files consist of:
-1. General instructions for the exercise.
-2. A reference main file that can be used for testing.
-3. The exercise header file (uthreads.h).
-4. A sample test file demonstrating synchronization and thread behavior.
+- Fixed-size thread table and individual stacks.
+- Round-robin scheduling using a ready queue.
+- Virtual CPU timer and signal-based preemption.
+- Context switching using sigsetjmp and siglongjmp.
+- Thread creation, blocking, resuming, sleeping and termination.
 
-Environment & Tools
--------------------
-- Operating System: Ubuntu (x86 64-bit architecture) using a VM/container.
-- Compiler: gcc version 13 on Ubuntu 24.04 LTS, C17 standard.
-- Compilation: Use provided build.sh script (or modify as needed) to compile the static library.
-- Execution: Your submitted files should NOT include a main() function.
-- Testing: Write your own unit tests in a separate file testuthreads.c (do not submit this file).
+## Source layout
 
-Project Requirements
---------------------
-- Implement the uthreads API functions as defined in uthreads.h.
-- Support a maximum of MAX_THREAD_NUM threads, including the main thread (thread ID 0).
-- Assign the smallest available thread ID when creating new threads.
-- Manage threads in the states: RUNNING, BLOCKED, and READY.
-- Implement a Round-Robin scheduler using a fixed time quantum.
-- Use the Virtual Timer (via setitimer with ITIMER_VIRTUAL) for timing and scheduling based on CPU time consumed.
-- Dynamic memory allocation is NOT allowed.
-- Do NOT modify the header file, including structs.
+- `uthreads.c`: Scheduler and thread management.
+- `uthreads.h`: API and data structures.
+- `queue.c` and `queue.h`: Ready queue.
+- `main.c` and `test1.c`: Example and test sources.
 
-Additional Notes
-----------------
-- Focus on correct handling of thread states and scheduling.
-- Ensure robust error handling and clear code comments.
-- Thoroughly test with various scenarios to validate correctness.
+## Environment and scope
 
+Linux x86-64 and GCC. Context initialization depends on glibc internals and architecture-specific assembly. Timer masking and thread state transitions require further edge-case validation.
+
+## Acknowledgments
+
+Developed as part of the Operating Systems course at Reichman University. Thanks to the Hebrew University for the original idea and examples and to Reichman University for exercise and test materials.
